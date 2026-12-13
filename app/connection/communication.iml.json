@@ -5,7 +5,7 @@
 			"response_type": "code",
 			"client_id": "{{common.clientId}}",
 			"redirect_uri": "{{oauth.redirectUri}}",
-			"scope": "products:sync",
+			"scope": "products:sync qr:read qr:write",
 			"platform": "make"
 		},
 		"response": {

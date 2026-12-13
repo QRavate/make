@@ -1,5 +1,5 @@
 {
-	"baseUrl": "https://www.qravate.com/api/integrations/v1",
+	"baseUrl": "https://www.qravate.com/api",
 	"headers": {
 		"Authorization": "Bearer {{connection.accessToken}}",
 		"Accept": "application/json"

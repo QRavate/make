@@ -3,7 +3,7 @@
 	"label": "QRavate",
 	"theme": "#ff5b36",
 	"language": "en",
-	"description": "GS1 QR codes for products with a barcode, their digital product passport and other GS1 links, and wine e-labels. From the Free plan.",
+	"description": "Dynamic QR codes, GS1 QR codes for products with a barcode with their digital product passport and other GS1 links, and wine e-labels.",
 	"website": "https://www.qravate.com/en/integrations/make",
 	"connection": {
 		"name": "qravate",
@@ -12,8 +12,22 @@
 		"files": "app/connection"
 	},
 	"common": "app/common.example.json",
-	"webhooks": [],
+	"webhooks": [
+		{
+			"name": "qrEvents",
+			"label": "QRavate events",
+			"type": "Dedicated, attached",
+			"connection": "qravate",
+			"files": "app/webhooks/qrEvents"
+		}
+	],
 	"rpcs": [
+		{
+			"name": "listQrCodes",
+			"label": "List QR codes",
+			"connection": "qravate",
+			"files": "app/rpcs/listQrCodes"
+		},
 		{
 			"name": "listElabels",
 			"label": "List e-labels",
@@ -22,6 +36,55 @@
 		}
 	],
 	"modules": [
+		{
+			"name": "watchQrEvents",
+			"label": "Watch QR Code Events",
+			"description": "Triggers when a QR code is created, changed, paused or reaches a number of scans. Pro and Max plans.",
+			"type": "Instant trigger",
+			"webhook": "qrEvents"
+		},
+		{
+			"name": "createQrCode",
+			"label": "Create a QR Code",
+			"description": "Creates a dynamic QR code. Pro and Max plans.",
+			"type": "Action",
+			"connection": "qravate"
+		},
+		{
+			"name": "updateQrCode",
+			"label": "Update a QR Code",
+			"description": "Changes the destination or the name of a QR code. The printed QR code stays the same. Pro and Max plans.",
+			"type": "Action",
+			"connection": "qravate"
+		},
+		{
+			"name": "setQrCodeState",
+			"label": "Pause or Resume a QR Code",
+			"description": "Scanners see a neutral page while the QR code is paused. Pro and Max plans.",
+			"type": "Action",
+			"connection": "qravate"
+		},
+		{
+			"name": "getQrCode",
+			"label": "Get a QR Code",
+			"description": "Gets a QR code by ID. Pro and Max plans.",
+			"type": "Action",
+			"connection": "qravate"
+		},
+		{
+			"name": "searchQrCodes",
+			"label": "Search QR Codes",
+			"description": "Lists QR codes, newest first, by name, destination or state. Pro and Max plans.",
+			"type": "Search",
+			"connection": "qravate"
+		},
+		{
+			"name": "getQrCodeStats",
+			"label": "Get QR Code Stats",
+			"description": "Gets the scans of a QR code over a period. Pro and Max plans.",
+			"type": "Action",
+			"connection": "qravate"
+		},
 		{
 			"name": "watchNewProducts",
 			"label": "Watch New GS1 Products",
@@ -109,7 +172,19 @@
 	],
 	"groups": [
 		{
-			"label": "GS1 products",
+			"label": "QR codes (Pro and Max plans)",
+			"modules": [
+				"watchQrEvents",
+				"createQrCode",
+				"updateQrCode",
+				"setQrCodeState",
+				"getQrCode",
+				"searchQrCodes",
+				"getQrCodeStats"
+			]
+		},
+		{
+			"label": "GS1 products (every plan)",
 			"modules": [
 				"watchNewProducts",
 				"syncProduct",
@@ -119,7 +194,7 @@
 			]
 		},
 		{
-			"label": "Wine e-labels",
+			"label": "Wine e-labels (every plan)",
 			"modules": [
 				"watchNewElabels",
 				"watchPublishedElabels",

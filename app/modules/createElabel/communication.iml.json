@@ -1,5 +1,5 @@
 {
-	"url": "/elabels",
+	"url": "/integrations/v1/elabels",
 	"method": "POST",
 	"body": "{{parameters}}",
 	"response": {

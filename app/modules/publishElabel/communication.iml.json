@@ -1,5 +1,5 @@
 {
-	"url": "/elabels/{{encodeURL(parameters.id)}}/publish",
+	"url": "/integrations/v1/elabels/{{encodeURL(parameters.id)}}/publish",
 	"method": "POST",
 	"body": {
 		"note": "{{ifempty(parameters.note; emptystring)}}"

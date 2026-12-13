@@ -3,7 +3,7 @@
 [![CI](https://github.com/QRavate/make/actions/workflows/ci.yml/badge.svg)](https://github.com/QRavate/make/actions/workflows/ci.yml)
 [![Contract test](https://github.com/QRavate/make/actions/workflows/contract.yml/badge.svg)](https://github.com/QRavate/make/actions/workflows/contract.yml)
 
-The [Make](https://www.make.com) app of [QRavate](https://www.qravate.com/en/integrations/make): GS1 QR codes for products with a barcode, their digital product passport and other GS1 links, and wine e-labels. Keep them in sync with your shop, your spreadsheet or your PIM in Make scenarios.
+The [Make](https://www.make.com) app of [QRavate](https://www.qravate.com/en/integrations/make): dynamic QR codes, GS1 QR codes for products with a barcode with their digital product passport and other GS1 links, and wine e-labels. The same operations as the [n8n node](https://github.com/QRavate/n8n-nodes-qravate) and the [Zapier integration](https://github.com/QRavate/zapier).
 
 Built on the [QRavate integrations API](https://www.qravate.com/en/docs).
 
@@ -11,6 +11,10 @@ Built on the [QRavate integrations API](https://www.qravate.com/en/docs).
 
 | Module | Type | What it does |
 |---|---|---|
+| Watch QR Code Events | Instant trigger | QR code created, destination changed, paused or resumed, or scan threshold reached (Pro and Max plans) |
+| Create, Update, Pause or Resume, Get a QR Code | Action | Dynamic QR codes; the printed QR code never changes (Pro and Max plans) |
+| Search QR Codes | Search | By name, destination or state (Pro and Max plans) |
+| Get QR Code Stats | Action | Scans over a period: total, unique visitors, per day (Pro and Max plans) |
 | Watch New GS1 Products | Trigger | A product is added to your QRavate catalogue |
 | Watch New Wine E-labels | Trigger | A wine e-label is created |
 | Watch Published Wine E-labels | Trigger | An e-label is published, and again for each new version |
@@ -26,7 +30,7 @@ Built on the [QRavate integrations API](https://www.qravate.com/en/docs).
 
 ## Connecting your account
 
-Add a QRavate connection in Make and approve the access in QRavate: you choose the workspace, and Make only gets the Products space (catalogue, GS1 links, e-labels), never your other QR codes or statistics. It works from the **Free** plan; your plan's limits apply ([pricing](https://www.qravate.com/en/pricing)). Deleting the connection in Make also removes the access in QRavate.
+Add a QRavate connection in Make and approve the access in QRavate: you choose the workspace, and Make gets your QR codes (with a plan that includes the API) and the Products space (catalogue, GS1 links, e-labels, from the **Free** plan), never your settings, billing or team. Your plan's limits apply ([pricing](https://www.qravate.com/en/pricing)). Deleting the connection in Make also removes the access in QRavate.
 
 ## OAuth client
 
@@ -52,10 +56,11 @@ Make apps are edited in the Make app editor (or synced with the [Make Apps Edito
 | Base | `app/base.iml.json` |
 | Connection → Communication / Parameters | `app/connection/*.iml.json` |
 | Common data | `app/common.example.json` (template, the real values stay in Make) |
-| Remote procedure `listElabels` | `app/rpcs/listElabels/communication.iml.json` |
+| Webhook `qrEvents` → Communication / Parameters / Attach / Detach | `app/webhooks/qrEvents/*.iml.json` |
+| Remote procedures `listQrCodes`, `listElabels` | `app/rpcs/<name>/communication.iml.json` |
 | Module → Communication / Static parameters / Mappable parameters / Interface / Samples | `app/modules/<module>/*.iml.json` |
 
-`app.json` lists each component with its name, label, type and connection, and the module groups. `assets/icon.png` is the app icon (512 × 512).
+The base URL is `https://www.qravate.com/api`: QR code modules call `/v1/…` (REST API), product and e-label modules `/integrations/v1/…`. `app.json` lists each component with its name, label, type and connection, and the module groups. `assets/icon.png` is the app icon (512 × 512).
 
 `node scripts/check.mjs` checks that every block is valid JSON and that every component has its files. It runs in CI on every pull request. `node scripts/contract-test.mjs` checks every module's route against the public OpenAPI specification (weekly in CI; `QRAVATE_SPEC_FILE` points it to a local copy).
 

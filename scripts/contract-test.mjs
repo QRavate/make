@@ -4,7 +4,7 @@
 //
 //   node scripts/contract-test.mjs
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
 const site = (process.env.QRAVATE_SITE_URL ?? 'https://www.qravate.com').replace(/\/$/, '');
 // QRAVATE_SPEC_FILE: check against a local copy of the specification (e.g. before a QRavate deployment).
@@ -16,15 +16,22 @@ const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const files = [
 	...readdirSync('app/modules').map((m) => `app/modules/${m}/communication.iml.json`),
 	...readdirSync('app/rpcs').map((r) => `app/rpcs/${r}/communication.iml.json`),
-];
+	...readdirSync('app/webhooks').flatMap((w) => [`app/webhooks/${w}/attach.iml.json`, `app/webhooks/${w}/detach.iml.json`]),
+].filter((f) => existsSync(f));
 for (const file of files) {
 	const call = read(file);
 	const method = (call.method ?? 'GET').toLowerCase();
-	const path = call.url.replace(/\{\{encodeURL\(parameters\.(\w+)\)\}\}/g, '{$1}');
+	// Base URL is /api: /v1/… is the REST API (QR codes, Pro plan), /integrations/v1/… the Products space.
+	const integrations = call.url.startsWith('/integrations/v1/');
+	const path = call.url
+		.replace(/^\/(integrations\/)?v1/, '')
+		.replace(/\{\{(?:encodeURL\()?(?:parameters\.(\w+)|webhook\.externalHookId)\)?\}\}/g, (_, name) => `{${name ?? 'id'}}`);
 	const item = spec.paths[path];
 	assert.ok(item?.[method], `${file}: ${method.toUpperCase()} ${path} is no longer documented`);
-	assert.equal(item.servers?.[0]?.url, `${site}/api/integrations/v1`, `${path}: base URL changed`);
-	assert.deepEqual(item[method].security, [{ shopOAuth: ['products:sync'] }], `${method.toUpperCase()} ${path}: scope changed`);
+	if (integrations) {
+		assert.equal(item.servers?.[0]?.url, `${site}/api/integrations/v1`, `${path}: base URL changed`);
+		assert.deepEqual(item[method].security, [{ shopOAuth: ['products:sync'] }], `${method.toUpperCase()} ${path}: scope changed`);
+	} else assert.ok(!item.servers, `${path}: no longer on the REST API`);
 	for (const name of Object.keys(call.qs ?? {})) {
 		assert.ok((item[method].parameters ?? []).some((p) => p.name === name), `${method.toUpperCase()} ${path}: query parameter ${name} is no longer documented`);
 	}
@@ -39,5 +46,5 @@ const connection = read('app/connection/communication.iml.json');
 const pathOf = (url) => new URL(url).pathname;
 assert.equal(pathOf(connection.authorize.url), pathOf(oauth.authorizationUrl));
 assert.equal(pathOf(connection.token.url), pathOf(oauth.tokenUrl));
-assert.ok(Object.keys(oauth.scopes).includes(connection.authorize.qs.scope));
+assert.ok(connection.authorize.qs.scope.split(' ').includes('products:sync'));
 console.log('ok - e-label fields, link types and OAuth endpoints');

@@ -2,9 +2,10 @@
 
 ## 0.2.0
 
-Breaking: the app now covers the QRavate Products space and connects with OAuth, from the Free plan. The QR code modules of 0.1.0 (which needed an API key and the Pro plan) are removed; they were never published.
+Breaking: the app connects with OAuth instead of an API key, and adds the QRavate Products space, from the Free plan. Same operations as the n8n node and the Zapier integration.
 
-- Connection: OAuth 2.0 (authorization code, refresh token), scope `products:sync`. Client ID and secret in the app's Common data.
+- Connection: OAuth 2.0 (authorization code, refresh token), scopes `products:sync qr:read qr:write`. Client ID and secret in the app's Common data.
+- QR codes (Pro and Max plans): the modules of 0.1.0, unchanged, on the REST API with the OAuth token.
 - Triggers: Watch New GS1 Products, Watch New Wine E-labels, Watch Published Wine E-labels.
 - GS1 products: Create or Update a GS1 Product, Set a GS1 Product Link (digital product passport and the other GS1 link types), Get a GS1 Product, Search GS1 Products.
 - Wine e-labels: Create, Update, Publish and Get a Wine E-label, Search Wine E-labels.

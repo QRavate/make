@@ -1,5 +1,5 @@
 {
-	"url": "/products/{{encodeURL(parameters.gtin)}}/links",
+	"url": "/integrations/v1/products/{{encodeURL(parameters.gtin)}}/links",
 	"method": "PATCH",
 	"body": {
 		"links": [

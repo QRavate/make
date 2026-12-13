@@ -1,5 +1,5 @@
 {
-	"url": "/products",
+	"url": "/integrations/v1/products",
 	"qs": {
 		"limit": 100,
 		"waiting": "{{parameters.waiting}}"

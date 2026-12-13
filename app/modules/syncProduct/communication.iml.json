@@ -1,5 +1,5 @@
 {
-	"url": "/products/{{encodeURL(parameters.gtin)}}",
+	"url": "/integrations/v1/products/{{encodeURL(parameters.gtin)}}",
 	"method": "PUT",
 	"body": {
 		"name": "{{parameters.name}}",
