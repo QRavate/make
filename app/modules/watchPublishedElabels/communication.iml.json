@@ -1,0 +1,17 @@
+{
+	"url": "/elabels",
+	"qs": {
+		"status": "published",
+		"limit": "{{parameters.limit}}"
+	},
+	"response": {
+		"iterate": "{{body.data}}",
+		"output": "{{item}}",
+		"trigger": {
+			"id": "{{item.id}}-v{{item.version}}",
+			"date": "{{item.published_at}}",
+			"type": "date",
+			"order": "unordered"
+		}
+	}
+}

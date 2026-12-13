@@ -1,0 +1,10 @@
+[
+	{
+		"name": "id",
+		"type": "select",
+		"label": "E-label",
+		"required": true,
+		"options": "rpc://listElabels",
+		"help": "Pick an e-label, or map its ID from a previous module."
+	}
+]

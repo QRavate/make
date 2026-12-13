@@ -1,0 +1,17 @@
+{
+	"url": "/products",
+	"qs": {
+		"order": "recent",
+		"limit": "{{parameters.limit}}"
+	},
+	"response": {
+		"iterate": "{{body.data}}",
+		"output": "{{item}}",
+		"trigger": {
+			"id": "{{item.gtin}}",
+			"date": "{{item.created_at}}",
+			"type": "date",
+			"order": "desc"
+		}
+	}
+}

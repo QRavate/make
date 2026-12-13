@@ -1,12 +1,33 @@
 {
-	"baseUrl": "https://www.qravate.com/api/v1",
+	"baseUrl": "https://www.qravate.com/api/integrations/v1",
 	"headers": {
-		"Authorization": "Bearer {{connection.apiKey}}",
+		"Authorization": "Bearer {{connection.accessToken}}",
 		"Accept": "application/json"
 	},
 	"response": {
 		"error": {
-			"message": "[{{statusCode}}] {{body.error.message}}"
+			"type": "RuntimeError",
+			"message": "[{{statusCode}}] {{body.error.message}}",
+			"401": {
+				"type": "InvalidAccessTokenError",
+				"message": "[{{statusCode}}] {{body.error.message}}"
+			},
+			"403": {
+				"type": "InvalidConfigurationError",
+				"message": "[{{statusCode}}] {{body.error.message}}"
+			},
+			"404": {
+				"type": "DataError",
+				"message": "[{{statusCode}}] {{body.error.message}}"
+			},
+			"422": {
+				"type": "DataError",
+				"message": "[{{statusCode}}] {{body.error.message}}"
+			},
+			"429": {
+				"type": "RateLimitError",
+				"message": "[{{statusCode}}] {{body.error.message}}"
+			}
 		}
 	},
 	"log": {

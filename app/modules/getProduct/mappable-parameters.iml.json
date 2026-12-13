@@ -1,0 +1,9 @@
+[
+	{
+		"name": "gtin",
+		"type": "text",
+		"label": "GTIN (EAN)",
+		"required": true,
+		"help": "The barcode number, digits only: EAN-13, UPC-A, GTIN-14 or EAN-8, check digit included."
+	}
+]

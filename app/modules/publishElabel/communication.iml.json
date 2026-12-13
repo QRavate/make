@@ -1,0 +1,10 @@
+{
+	"url": "/elabels/{{encodeURL(parameters.id)}}/publish",
+	"method": "POST",
+	"body": {
+		"note": "{{ifempty(parameters.note; emptystring)}}"
+	},
+	"response": {
+		"output": "{{body.data}}"
+	}
+}

@@ -1,0 +1,8 @@
+{
+	"url": "/elabels/{{encodeURL(parameters.id)}}",
+	"method": "PATCH",
+	"body": "{{parameters}}",
+	"response": {
+		"output": "{{body.data}}"
+	}
+}

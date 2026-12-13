@@ -3,102 +3,131 @@
 	"label": "QRavate",
 	"theme": "#ff5b36",
 	"language": "en",
-	"description": "Dynamic QR codes with style: create QR codes, change their destination without reprinting, pause them, read scan stats.",
+	"description": "GS1 QR codes for products with a barcode, their digital product passport and other GS1 links, and wine e-labels. From the Free plan.",
+	"website": "https://www.qravate.com/en/integrations/make",
 	"connection": {
 		"name": "qravate",
 		"label": "QRavate",
-		"type": "Custom",
+		"type": "OAuth2 (authorization code)",
 		"files": "app/connection"
 	},
-	"webhooks": [
-		{
-			"name": "qrEvents",
-			"label": "QRavate events",
-			"type": "Dedicated, attached",
-			"connection": "qravate",
-			"files": "app/webhooks/qrEvents"
-		}
-	],
+	"common": "app/common.example.json",
+	"webhooks": [],
 	"rpcs": [
 		{
-			"name": "listQrCodes",
-			"label": "List QR codes",
+			"name": "listElabels",
+			"label": "List e-labels",
 			"connection": "qravate",
-			"files": "app/rpcs/listQrCodes"
+			"files": "app/rpcs/listElabels"
 		}
 	],
 	"modules": [
 		{
-			"name": "watchQrEvents",
-			"label": "Watch QR Code Events",
-			"description": "Triggers when a QR code is created, changed, paused or reaches a number of scans.",
-			"type": "Instant trigger",
-			"webhook": "qrEvents"
+			"name": "watchNewProducts",
+			"label": "Watch New GS1 Products",
+			"description": "Triggers when a product is added to your QRavate catalogue, with its GS1 QR code.",
+			"type": "Trigger",
+			"connection": "qravate"
 		},
 		{
-			"name": "createQrCode",
-			"label": "Create a QR Code",
-			"description": "Creates a dynamic QR code.",
+			"name": "watchNewElabels",
+			"label": "Watch New Wine E-labels",
+			"description": "Triggers when a wine e-label is created, as a draft or published.",
+			"type": "Trigger",
+			"connection": "qravate"
+		},
+		{
+			"name": "watchPublishedElabels",
+			"label": "Watch Published Wine E-labels",
+			"description": "Triggers when a wine e-label is published, and again for each new version.",
+			"type": "Trigger",
+			"connection": "qravate"
+		},
+		{
+			"name": "syncProduct",
+			"label": "Create or Update a GS1 Product",
+			"description": "Adds a product by its GTIN and creates its GS1 QR code, within your plan. Sending the same GTIN again updates it.",
 			"type": "Action",
 			"connection": "qravate"
 		},
 		{
-			"name": "updateQrCode",
-			"label": "Update a QR Code",
-			"description": "Changes the destination or the name of a QR code. The printed QR code stays the same.",
+			"name": "setProductLink",
+			"label": "Set a GS1 Product Link",
+			"description": "Adds, replaces or removes one link of a product: digital product passport (DPP), instructions, recall…",
 			"type": "Action",
 			"connection": "qravate"
 		},
 		{
-			"name": "setQrCodeState",
-			"label": "Pause or Resume a QR Code",
-			"description": "Scanners see a neutral page while the QR code is paused.",
+			"name": "getProduct",
+			"label": "Get a GS1 Product",
+			"description": "Gets a product by its GTIN, with its QR code as PNG and SVG.",
 			"type": "Action",
 			"connection": "qravate"
 		},
 		{
-			"name": "getQrCode",
-			"label": "Get a QR Code",
-			"description": "Gets a QR code by ID.",
-			"type": "Action",
-			"connection": "qravate"
-		},
-		{
-			"name": "searchQrCodes",
-			"label": "Search QR Codes",
-			"description": "Lists QR codes, newest first, by name, destination or state.",
+			"name": "searchProducts",
+			"label": "Search GS1 Products",
+			"description": "Lists the products of your catalogue, by GTIN.",
 			"type": "Search",
 			"connection": "qravate"
 		},
 		{
-			"name": "getQrCodeStats",
-			"label": "Get QR Code Stats",
-			"description": "Gets the scans of a QR code over a period.",
+			"name": "createElabel",
+			"label": "Create a Wine E-label",
+			"description": "Creates a wine e-label with its regulatory QR code, and publishes it if you ask.",
 			"type": "Action",
+			"connection": "qravate"
+		},
+		{
+			"name": "updateElabel",
+			"label": "Update a Wine E-label",
+			"description": "Updates the draft: only the fields you fill in change. The online page changes when you publish.",
+			"type": "Action",
+			"connection": "qravate"
+		},
+		{
+			"name": "publishElabel",
+			"label": "Publish a Wine E-label",
+			"description": "Publishes the draft as a new version, hosted for 10 years. Refused with the reason if incomplete.",
+			"type": "Action",
+			"connection": "qravate"
+		},
+		{
+			"name": "getElabel",
+			"label": "Get a Wine E-label",
+			"description": "Gets an e-label, its publication state and what blocks publication.",
+			"type": "Action",
+			"connection": "qravate"
+		},
+		{
+			"name": "searchElabels",
+			"label": "Search Wine E-labels",
+			"description": "Lists your e-labels, most recently modified first.",
+			"type": "Search",
 			"connection": "qravate"
 		}
 	],
 	"groups": [
 		{
-			"label": "Triggers",
+			"label": "GS1 products",
 			"modules": [
-				"watchQrEvents"
+				"watchNewProducts",
+				"syncProduct",
+				"setProductLink",
+				"getProduct",
+				"searchProducts"
 			]
 		},
 		{
-			"label": "QR codes",
+			"label": "Wine e-labels",
 			"modules": [
-				"createQrCode",
-				"updateQrCode",
-				"setQrCodeState",
-				"getQrCode",
-				"searchQrCodes"
-			]
-		},
-		{
-			"label": "Stats",
-			"modules": [
-				"getQrCodeStats"
+				"watchNewElabels",
+				"watchPublishedElabels",
+				"createElabel",
+				"updateElabel",
+				"publishElabel",
+				"getElabel",
+				"searchElabels"
 			]
 		}
 	]

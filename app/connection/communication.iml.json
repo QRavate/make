@@ -1,20 +1,106 @@
 {
-	"url": "https://www.qravate.com/api/v1/me",
-	"headers": {
-		"Authorization": "Bearer {{parameters.apiKey}}"
-	},
-	"response": {
-		"metadata": {
-			"type": "text",
-			"value": "{{body.workspace.name}}"
+	"authorize": {
+		"url": "https://www.qravate.com/oauth/authorize",
+		"qs": {
+			"response_type": "code",
+			"client_id": "{{common.clientId}}",
+			"redirect_uri": "{{oauth.redirectUri}}",
+			"scope": "products:sync",
+			"platform": "make"
 		},
-		"error": {
-			"message": "[{{statusCode}}] {{body.error.message}}"
+		"response": {
+			"temp": {
+				"code": "{{query.code}}"
+			}
 		}
 	},
-	"log": {
-		"sanitize": [
-			"request.headers.authorization"
-		]
+	"token": {
+		"condition": "{{temp.code}}",
+		"url": "https://www.qravate.com/oauth/token",
+		"method": "POST",
+		"type": "urlencoded",
+		"body": {
+			"grant_type": "authorization_code",
+			"code": "{{temp.code}}",
+			"redirect_uri": "{{oauth.redirectUri}}",
+			"client_id": "{{common.clientId}}",
+			"client_secret": "{{common.clientSecret}}"
+		},
+		"response": {
+			"data": {
+				"accessToken": "{{body.access_token}}",
+				"refreshToken": "{{body.refresh_token}}",
+				"expires": "{{addSeconds(now; body.expires_in)}}"
+			},
+			"expires": "{{addSeconds(now; body.expires_in)}}"
+		},
+		"log": {
+			"sanitize": [
+				"request.body.client_secret",
+				"response.body.access_token",
+				"response.body.refresh_token"
+			]
+		}
+	},
+	"refresh": {
+		"condition": "{{data.expires < addMinutes(now; 1)}}",
+		"url": "https://www.qravate.com/oauth/token",
+		"method": "POST",
+		"type": "urlencoded",
+		"body": {
+			"grant_type": "refresh_token",
+			"refresh_token": "{{data.refreshToken}}",
+			"client_id": "{{common.clientId}}",
+			"client_secret": "{{common.clientSecret}}"
+		},
+		"response": {
+			"data": {
+				"accessToken": "{{body.access_token}}",
+				"refreshToken": "{{body.refresh_token}}",
+				"expires": "{{addSeconds(now; body.expires_in)}}"
+			},
+			"expires": "{{addSeconds(now; body.expires_in)}}"
+		},
+		"log": {
+			"sanitize": [
+				"request.body.client_secret",
+				"request.body.refresh_token",
+				"response.body.access_token",
+				"response.body.refresh_token"
+			]
+		}
+	},
+	"info": {
+		"url": "https://www.qravate.com/api/integrations/v1/connection",
+		"headers": {
+			"Authorization": "Bearer {{connection.accessToken}}"
+		},
+		"response": {
+			"uid": "{{body.data.workspace.id}}",
+			"metadata": {
+				"type": "text",
+				"value": "{{body.data.workspace.name}}"
+			},
+			"error": {
+				"message": "[{{statusCode}}] {{body.error.message}}"
+			}
+		},
+		"log": {
+			"sanitize": [
+				"request.headers.authorization"
+			]
+		}
+	},
+	"invalidate": {
+		"url": "https://www.qravate.com/api/integrations/v1/connection",
+		"method": "DELETE",
+		"headers": {
+			"Authorization": "Bearer {{connection.accessToken}}"
+		},
+		"log": {
+			"sanitize": [
+				"request.headers.authorization"
+			]
+		}
 	}
 }

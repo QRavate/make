@@ -1,0 +1,8 @@
+{
+	"url": "/elabels",
+	"method": "POST",
+	"body": "{{parameters}}",
+	"response": {
+		"output": "{{body.data}}"
+	}
+}

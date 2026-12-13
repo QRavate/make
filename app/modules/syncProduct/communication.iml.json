@@ -1,0 +1,12 @@
+{
+	"url": "/products/{{encodeURL(parameters.gtin)}}",
+	"method": "PUT",
+	"body": {
+		"name": "{{parameters.name}}",
+		"product_url": "{{parameters.product_url}}",
+		"image_url": "{{ifempty(parameters.image_url; null)}}"
+	},
+	"response": {
+		"output": "{{body.data}}"
+	}
+}

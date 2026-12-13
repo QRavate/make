@@ -1,0 +1,11 @@
+[
+	{
+		"name": "limit",
+		"type": "uinteger",
+		"label": "Maximum number of results",
+		"default": 50,
+		"validate": {
+			"max": 100
+		}
+	}
+]

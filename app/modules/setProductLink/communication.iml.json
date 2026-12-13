@@ -1,0 +1,17 @@
+{
+	"url": "/products/{{encodeURL(parameters.gtin)}}/links",
+	"method": "PATCH",
+	"body": {
+		"links": [
+			{
+				"type": "{{parameters.type}}",
+				"url": "{{ifempty(parameters.url; emptystring)}}",
+				"lang": "{{ifempty(parameters.lang; emptystring)}}",
+				"title": "{{ifempty(parameters.title; emptystring)}}"
+			}
+		]
+	},
+	"response": {
+		"output": "{{body.data}}"
+	}
+}
