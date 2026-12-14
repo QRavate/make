@@ -1,7 +1,7 @@
 name: Contract test
 
 # Checks every week that the QRavate API still answers the calls this connector makes.
-# Needs the QRAVATE_API_KEY and QRAVATE_TEST_QR_ID secrets (dedicated test workspace); skipped without them.
+# Reads the public OpenAPI specification: no secret needed.
 on:
   schedule:
     - cron: '17 6 * * 1'
@@ -20,9 +20,6 @@ jobs:
         with:
           node-version: 'lts/*'
       - run: node scripts/contract-test.mjs
-        env:
-          QRAVATE_API_KEY: ${{ secrets.QRAVATE_API_KEY }}
-          QRAVATE_TEST_QR_ID: ${{ secrets.QRAVATE_TEST_QR_ID }}
       - name: Open an issue on failure
         if: failure() && github.event_name == 'schedule'
         env:

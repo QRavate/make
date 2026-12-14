@@ -1,0 +1,33 @@
+{
+	"id": "e_4k2m9x",
+	"name": "Les Pins red",
+	"category": "still",
+	"vintage": "2024",
+	"designation": "Côtes du Rhône",
+	"grapes": "Grenache, Syrah",
+	"brand": "Domaine des Pins",
+	"ref": "PINS-R-24",
+	"volume_ml": 750,
+	"abv": 13.5,
+	"sugars": 2,
+	"ingredients": [
+		"grapes",
+		"sulphur_dioxide"
+	],
+	"langs": [
+		"fr",
+		"en"
+	],
+	"gtin": null,
+	"status": "published",
+	"version": 1,
+	"published_at": "2026-12-01T10:00:00.000Z",
+	"ready_to_publish": true,
+	"problems": [],
+	"warnings": [],
+	"elabel_url": "https://qravate.page/k7Rt2a",
+	"hosted_until": "2036-12-01T10:00:00.000Z",
+	"manage_url": "https://www.qravate.com/app/elabels/e_4k2m9x",
+	"created_at": "2026-12-01T09:30:00.000Z",
+	"updated_at": "2026-12-01T10:00:00.000Z"
+}

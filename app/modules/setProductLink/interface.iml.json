@@ -1,0 +1,104 @@
+[
+	{
+		"name": "gtin",
+		"type": "text",
+		"label": "GTIN (14 digits)"
+	},
+	{
+		"name": "name",
+		"type": "text",
+		"label": "Name"
+	},
+	{
+		"name": "status",
+		"type": "text",
+		"label": "Status"
+	},
+	{
+		"name": "product_url",
+		"type": "url",
+		"label": "Product page URL"
+	},
+	{
+		"name": "image_url",
+		"type": "url",
+		"label": "Image URL"
+	},
+	{
+		"name": "qr",
+		"type": "collection",
+		"label": "QR code",
+		"spec": [
+			{
+				"name": "id",
+				"type": "text",
+				"label": "ID"
+			},
+			{
+				"name": "code",
+				"type": "text",
+				"label": "Code"
+			},
+			{
+				"name": "gs1_link",
+				"type": "url",
+				"label": "GS1 Digital Link (encoded in the QR code)"
+			},
+			{
+				"name": "default_link",
+				"type": "url",
+				"label": "Default link"
+			}
+		]
+	},
+	{
+		"name": "links",
+		"type": "array",
+		"label": "GS1 links",
+		"spec": {
+			"type": "collection",
+			"spec": [
+				{
+					"name": "type",
+					"type": "text",
+					"label": "Type"
+				},
+				{
+					"name": "url",
+					"type": "url",
+					"label": "URL"
+				},
+				{
+					"name": "lang",
+					"type": "text",
+					"label": "Language"
+				},
+				{
+					"name": "title",
+					"type": "text",
+					"label": "Title"
+				}
+			]
+		}
+	},
+	{
+		"name": "elabel_url",
+		"type": "url",
+		"label": "E-label URL"
+	},
+	{
+		"name": "manage_url",
+		"type": "url",
+		"label": "Open in QRavate"
+	},
+	{
+		"name": "created_at",
+		"type": "date",
+		"label": "Created at"
+	},
+	{
+		"name": "updated_at",
+		"type": "date",
+		"label": "Updated at"
+	}
+]

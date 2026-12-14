@@ -1,0 +1,125 @@
+[
+	{
+		"name": "id",
+		"type": "select",
+		"label": "E-label",
+		"required": true,
+		"options": "rpc://listElabels",
+		"help": "Pick an e-label, or map its ID from a previous module."
+	},
+	{
+		"name": "name",
+		"type": "text",
+		"label": "Wine name",
+		"required": false,
+		"help": "Name of the wine (cuvée), as on the label."
+	},
+	{
+		"name": "category",
+		"type": "select",
+		"label": "Category",
+		"options": [
+			{
+				"label": "Still wine",
+				"value": "still"
+			},
+			{
+				"label": "Sparkling wine",
+				"value": "sparkling"
+			},
+			{
+				"label": "Semi-sparkling wine",
+				"value": "semi_sparkling"
+			},
+			{
+				"label": "Liqueur wine",
+				"value": "liqueur"
+			},
+			{
+				"label": "Aromatised wine product",
+				"value": "aromatised"
+			},
+			{
+				"label": "Dealcoholised wine",
+				"value": "dealcoholised"
+			},
+			{
+				"label": "Partially dealcoholised wine",
+				"value": "partially_dealcoholised"
+			}
+		]
+	},
+	{
+		"name": "vintage",
+		"type": "text",
+		"label": "Vintage"
+	},
+	{
+		"name": "designation",
+		"type": "text",
+		"label": "Designation of origin",
+		"help": "Appellation, PDO or PGI."
+	},
+	{
+		"name": "grapes",
+		"type": "text",
+		"label": "Grape varieties"
+	},
+	{
+		"name": "volume_ml",
+		"type": "number",
+		"label": "Volume (ml)",
+		"help": "750 for a 75 cl bottle."
+	},
+	{
+		"name": "abv",
+		"type": "number",
+		"label": "Alcohol (% vol)",
+		"help": "Used to calculate the energy value."
+	},
+	{
+		"name": "sugars",
+		"type": "number",
+		"label": "Sugars (g/L)"
+	},
+	{
+		"name": "ingredients",
+		"type": "text",
+		"label": "Ingredients",
+		"help": "Written as on the label, in any EU language, separated by commas (e.g. \"grapes, sulphur dioxide\"). [What to list](https://www.qravate.com/en/help/e-label-ingredients)."
+	},
+	{
+		"name": "langs",
+		"type": "array",
+		"label": "Languages",
+		"spec": {
+			"type": "text",
+			"label": "Language code"
+		},
+		"help": "Two-letter codes of the EU languages the page is shown in (fr, en, de, it…). French and English by default."
+	},
+	{
+		"name": "brand",
+		"type": "text",
+		"label": "Brand",
+		"help": "Defaults to the brand of your QRavate company profile."
+	},
+	{
+		"name": "ref",
+		"type": "text",
+		"label": "Internal code (SKU)",
+		"help": "Never shown on the page: helps you find the e-label."
+	},
+	{
+		"name": "gtin",
+		"type": "text",
+		"label": "Bottle GTIN (EAN)",
+		"help": "Pro and Max plans: one QR code for the till and the e-label. [How it works](https://www.qravate.com/en/help/e-label-gs1). Leave empty to keep the current one."
+	},
+	{
+		"name": "publish",
+		"type": "boolean",
+		"label": "Publish now",
+		"help": "Publish the page right away if the e-label is complete. Otherwise it stays a draft and \"What blocks publication\" says what is missing. [Publishing](https://www.qravate.com/en/help/e-label-publish-and-edit)."
+	}
+]

@@ -1,0 +1,13 @@
+{
+	"url": "/integrations/v1/elabels",
+	"qs": {
+		"limit": 100
+	},
+	"response": {
+		"iterate": "{{body.data}}",
+		"output": {
+			"label": "{{item.name}}{{if(item.vintage; \" \" + item.vintage; \"\")}}",
+			"value": "{{item.id}}"
+		}
+	}
+}

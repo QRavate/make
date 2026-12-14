@@ -1,0 +1,28 @@
+[
+	{
+		"name": "gtin",
+		"type": "text",
+		"label": "GTIN (EAN)",
+		"required": true,
+		"help": "The barcode number, digits only: EAN-13, UPC-A, GTIN-14 or EAN-8, check digit included."
+	},
+	{
+		"name": "name",
+		"type": "text",
+		"label": "Product name",
+		"required": true
+	},
+	{
+		"name": "product_url",
+		"type": "url",
+		"label": "Product page URL",
+		"required": true,
+		"help": "Default link of the QR code when it is created. After that, links are managed in QRavate."
+	},
+	{
+		"name": "image_url",
+		"type": "url",
+		"label": "Image URL",
+		"help": "https only."
+	}
+]

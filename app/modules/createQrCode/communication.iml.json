@@ -1,5 +1,5 @@
 {
-	"url": "/qr",
+	"url": "/v1/qr",
 	"method": "POST",
 	"body": {
 		"name": "{{parameters.name}}",

@@ -1,5 +1,5 @@
 {
-	"url": "/qr/{{parameters.id}}/stats",
+	"url": "/v1/qr/{{parameters.id}}/stats",
 	"method": "GET",
 	"qs": {
 		"from": "{{if(parameters.from; formatDate(parameters.from; 'YYYY-MM-DD'; 'Europe/Paris'); undefined)}}",

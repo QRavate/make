@@ -1,0 +1,6 @@
+{
+	"url": "/integrations/v1/elabels/{{encodeURL(parameters.id)}}",
+	"response": {
+		"output": "{{body.data}}"
+	}
+}

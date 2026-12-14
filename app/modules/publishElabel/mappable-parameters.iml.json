@@ -1,0 +1,16 @@
+[
+	{
+		"name": "id",
+		"type": "select",
+		"label": "E-label",
+		"required": true,
+		"options": "rpc://listElabels",
+		"help": "Pick an e-label, or map its ID from a previous module."
+	},
+	{
+		"name": "note",
+		"type": "text",
+		"label": "Version note",
+		"help": "What changed, kept in the version history."
+	}
+]

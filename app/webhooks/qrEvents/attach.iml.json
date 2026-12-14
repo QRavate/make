@@ -1,5 +1,5 @@
 {
-	"url": "/webhooks",
+	"url": "/v1/webhooks",
 	"method": "POST",
 	"body": {
 		"url": "{{webhook.url}}",

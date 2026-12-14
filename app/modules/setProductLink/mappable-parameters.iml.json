@@ -1,0 +1,121 @@
+[
+	{
+		"name": "gtin",
+		"type": "text",
+		"label": "GTIN (EAN)",
+		"required": true,
+		"help": "GTIN of a product that already has its GS1 QR code in QRavate, digits only."
+	},
+	{
+		"name": "type",
+		"type": "select",
+		"label": "Link type",
+		"required": true,
+		"default": "gs1:dpp",
+		"options": [
+			{
+				"label": "Digital product passport",
+				"value": "gs1:dpp"
+			},
+			{
+				"label": "Product information page",
+				"value": "gs1:pip"
+			},
+			{
+				"label": "Instructions",
+				"value": "gs1:instructions"
+			},
+			{
+				"label": "Recall status",
+				"value": "gs1:recallStatus"
+			},
+			{
+				"label": "Safety information",
+				"value": "gs1:safetyInfo"
+			},
+			{
+				"label": "Sustainability information",
+				"value": "gs1:sustainabilityInfo"
+			},
+			{
+				"label": "Certification information",
+				"value": "gs1:certificationInfo"
+			},
+			{
+				"label": "Ingredients",
+				"value": "gs1:ingredientsInfo"
+			},
+			{
+				"label": "Nutritional information",
+				"value": "gs1:nutritionalInfo"
+			},
+			{
+				"label": "Allergens",
+				"value": "gs1:allergenInfo"
+			},
+			{
+				"label": "Handling and storage",
+				"value": "gs1:consumerHandlingStorageInfo"
+			},
+			{
+				"label": "Traceability",
+				"value": "gs1:traceability"
+			},
+			{
+				"label": "Recipes",
+				"value": "gs1:recipeInfo"
+			},
+			{
+				"label": "Video",
+				"value": "gs1:relatedVideo"
+			},
+			{
+				"label": "Promotion",
+				"value": "gs1:promotion"
+			},
+			{
+				"label": "Reviews",
+				"value": "gs1:review"
+			},
+			{
+				"label": "Product registration",
+				"value": "gs1:registerProduct"
+			},
+			{
+				"label": "Support",
+				"value": "gs1:support"
+			},
+			{
+				"label": "FAQ",
+				"value": "gs1:faqs"
+			},
+			{
+				"label": "Where to buy",
+				"value": "gs1:hasRetailers"
+			},
+			{
+				"label": "Default link (one per language)",
+				"value": "gs1:defaultLinkMulti"
+			}
+		],
+		"help": "[Link types](https://www.qravate.com/en/help/gs1-links). Digital product passport: [what it is](https://www.qravate.com/en/digital-product-passport)."
+	},
+	{
+		"name": "url",
+		"type": "url",
+		"label": "URL",
+		"help": "Leave empty to remove the link of this type (and language)."
+	},
+	{
+		"name": "lang",
+		"type": "text",
+		"label": "Language",
+		"help": "Optional two-letter code (fr, en…): one link per type and language."
+	},
+	{
+		"name": "title",
+		"type": "text",
+		"label": "Title",
+		"help": "Shown when several links are offered."
+	}
+]

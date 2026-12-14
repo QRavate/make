@@ -1,0 +1,4 @@
+{
+	"clientId": "client id returned by /oauth/register",
+	"clientSecret": "client secret returned by /oauth/register"
+}

@@ -1,5 +1,5 @@
 {
-	"url": "/qr/{{parameters.id}}",
+	"url": "/v1/qr/{{parameters.id}}",
 	"method": "PATCH",
 	"body": {
 		"state": "{{parameters.state}}"

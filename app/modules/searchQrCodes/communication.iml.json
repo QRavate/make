@@ -1,5 +1,5 @@
 {
-	"url": "/qr",
+	"url": "/v1/qr",
 	"method": "GET",
 	"qs": {
 		"search": "{{ifempty(parameters.search; undefined)}}",

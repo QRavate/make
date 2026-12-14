@@ -1,0 +1,139 @@
+[
+	{
+		"name": "id",
+		"type": "text",
+		"label": "E-label ID"
+	},
+	{
+		"name": "name",
+		"type": "text",
+		"label": "Name"
+	},
+	{
+		"name": "category",
+		"type": "text",
+		"label": "Category"
+	},
+	{
+		"name": "vintage",
+		"type": "text",
+		"label": "Vintage"
+	},
+	{
+		"name": "designation",
+		"type": "text",
+		"label": "Designation of origin"
+	},
+	{
+		"name": "grapes",
+		"type": "text",
+		"label": "Grape varieties"
+	},
+	{
+		"name": "brand",
+		"type": "text",
+		"label": "Brand"
+	},
+	{
+		"name": "ref",
+		"type": "text",
+		"label": "Internal code"
+	},
+	{
+		"name": "volume_ml",
+		"type": "number",
+		"label": "Volume (ml)"
+	},
+	{
+		"name": "abv",
+		"type": "number",
+		"label": "Alcohol (% vol)"
+	},
+	{
+		"name": "sugars",
+		"type": "number",
+		"label": "Sugars (g/L)"
+	},
+	{
+		"name": "ingredients",
+		"type": "array",
+		"label": "Ingredients",
+		"spec": {
+			"type": "text"
+		}
+	},
+	{
+		"name": "langs",
+		"type": "array",
+		"label": "Languages",
+		"spec": {
+			"type": "text"
+		}
+	},
+	{
+		"name": "gtin",
+		"type": "text",
+		"label": "GTIN"
+	},
+	{
+		"name": "status",
+		"type": "text",
+		"label": "Status (draft or published)"
+	},
+	{
+		"name": "version",
+		"type": "uinteger",
+		"label": "Published version"
+	},
+	{
+		"name": "published_at",
+		"type": "date",
+		"label": "Published at"
+	},
+	{
+		"name": "ready_to_publish",
+		"type": "boolean",
+		"label": "Ready to publish"
+	},
+	{
+		"name": "problems",
+		"type": "array",
+		"label": "What blocks publication",
+		"spec": {
+			"type": "text"
+		}
+	},
+	{
+		"name": "warnings",
+		"type": "array",
+		"label": "Points to check",
+		"spec": {
+			"type": "text"
+		}
+	},
+	{
+		"name": "elabel_url",
+		"type": "url",
+		"label": "E-label URL (encoded in the QR code)"
+	},
+	{
+		"name": "hosted_until",
+		"type": "date",
+		"label": "Hosted until"
+	},
+	{
+		"name": "manage_url",
+		"type": "url",
+		"label": "Open in QRavate"
+	},
+	{
+		"name": "created_at",
+		"type": "date",
+		"label": "Created at"
+	},
+	{
+		"name": "updated_at",
+		"type": "date",
+		"label": "Updated at"
+	}
+]
