@@ -39,70 +39,70 @@
 		{
 			"name": "watchQrEvents",
 			"label": "Watch QR Code Events",
-			"description": "Triggers when a QR code is created, changed, paused or reaches a number of scans. Pro and Max plans.",
+			"description": "Triggers when a QR code is created, changed, paused or reaches a number of scans. Essential, Pro and Max plans.",
 			"type": "Instant trigger",
 			"webhook": "qrEvents"
 		},
 		{
 			"name": "createQrCode",
 			"label": "Create a QR Code",
-			"description": "Creates a dynamic QR code. Pro and Max plans.",
+			"description": "Creates a dynamic QR code. Essential, Pro and Max plans.",
 			"type": "Action",
 			"connection": "qravate"
 		},
 		{
 			"name": "updateQrCode",
 			"label": "Update a QR Code",
-			"description": "Changes the destination or the name of a QR code. The printed QR code stays the same. Pro and Max plans.",
+			"description": "Changes the destination or the name of a QR code. The printed QR code stays the same. Essential, Pro and Max plans.",
 			"type": "Action",
 			"connection": "qravate"
 		},
 		{
 			"name": "setQrCodeState",
 			"label": "Pause or Resume a QR Code",
-			"description": "Scanners see a neutral page while the QR code is paused. Pro and Max plans.",
+			"description": "Scanners see a neutral page while the QR code is paused. Essential, Pro and Max plans.",
 			"type": "Action",
 			"connection": "qravate"
 		},
 		{
 			"name": "getQrCode",
 			"label": "Get a QR Code",
-			"description": "Gets a QR code by ID. Pro and Max plans.",
+			"description": "Gets a QR code by ID. Essential, Pro and Max plans.",
 			"type": "Action",
 			"connection": "qravate"
 		},
 		{
 			"name": "searchQrCodes",
 			"label": "Search QR Codes",
-			"description": "Lists QR codes, newest first, by name, destination or state. Pro and Max plans.",
+			"description": "Lists QR codes, newest first, by name, destination or state. Essential, Pro and Max plans.",
 			"type": "Search",
 			"connection": "qravate"
 		},
 		{
 			"name": "getQrCodeStats",
 			"label": "Get QR Code Stats",
-			"description": "Gets the scans of a QR code over a period. Pro and Max plans.",
+			"description": "Gets the scans of a QR code over a period. Essential, Pro and Max plans.",
 			"type": "Action",
 			"connection": "qravate"
 		},
 		{
 			"name": "watchNewProducts",
 			"label": "Watch New GS1 Products",
-			"description": "Triggers when a product is added to your QRavate catalogue, with its GS1 QR code.",
+			"description": "Triggers when a product is added to your QRavate catalogue, with its GS1 QR code. Essential, Pro and Max plans.",
 			"type": "Trigger",
 			"connection": "qravate"
 		},
 		{
 			"name": "watchNewElabels",
 			"label": "Watch New Wine E-labels",
-			"description": "Triggers when a wine e-label is created, as a draft or published.",
+			"description": "Triggers when a wine e-label is created, as a draft or published. Essential, Pro and Max plans.",
 			"type": "Trigger",
 			"connection": "qravate"
 		},
 		{
 			"name": "watchPublishedElabels",
 			"label": "Watch Published Wine E-labels",
-			"description": "Triggers when a wine e-label is published, and again for each new version.",
+			"description": "Triggers when a wine e-label is published, and again for each new version. Essential, Pro and Max plans.",
 			"type": "Trigger",
 			"connection": "qravate"
 		},
@@ -172,7 +172,7 @@
 	],
 	"groups": [
 		{
-			"label": "QR codes (Pro and Max plans)",
+			"label": "QR codes (Essential, Pro and Max plans)",
 			"modules": [
 				"watchQrEvents",
 				"createQrCode",
@@ -184,7 +184,7 @@
 			]
 		},
 		{
-			"label": "GS1 products (every plan)",
+			"label": "GS1 products (actions on every plan)",
 			"modules": [
 				"watchNewProducts",
 				"syncProduct",
@@ -194,7 +194,7 @@
 			]
 		},
 		{
-			"label": "Wine e-labels (every plan)",
+			"label": "Wine e-labels (actions on every plan)",
 			"modules": [
 				"watchNewElabels",
 				"watchPublishedElabels",

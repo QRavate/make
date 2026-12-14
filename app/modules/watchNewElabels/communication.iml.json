@@ -1,8 +1,5 @@
 {
-	"url": "/integrations/v1/elabels",
-	"qs": {
-		"limit": "{{parameters.limit}}"
-	},
+	"url": "/integrations/v1/triggers/elabels",
 	"response": {
 		"iterate": "{{body.data}}",
 		"output": "{{item}}",

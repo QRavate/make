@@ -1,9 +1,5 @@
 {
-	"url": "/integrations/v1/products",
-	"qs": {
-		"order": "recent",
-		"limit": "{{parameters.limit}}"
-	},
+	"url": "/integrations/v1/triggers/products",
 	"response": {
 		"iterate": "{{body.data}}",
 		"output": "{{item}}",

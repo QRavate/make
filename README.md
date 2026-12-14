@@ -11,13 +11,13 @@ Built on the [QRavate integrations API](https://www.qravate.com/en/docs).
 
 | Module | Type | What it does |
 |---|---|---|
-| Watch QR Code Events | Instant trigger | QR code created, destination changed, paused or resumed, or scan threshold reached (Pro and Max plans) |
-| Create, Update, Pause or Resume, Get a QR Code | Action | Dynamic QR codes; the printed QR code never changes (Pro and Max plans) |
-| Search QR Codes | Search | By name, destination or state (Pro and Max plans) |
-| Get QR Code Stats | Action | Scans over a period: total, unique visitors, per day (Pro and Max plans) |
-| Watch New GS1 Products | Trigger | A product is added to your QRavate catalogue |
-| Watch New Wine E-labels | Trigger | A wine e-label is created |
-| Watch Published Wine E-labels | Trigger | An e-label is published, and again for each new version |
+| Watch QR Code Events | Instant trigger | QR code created, destination changed, paused or resumed, or scan threshold reached (Essential, Pro and Max plans) |
+| Create, Update, Pause or Resume, Get a QR Code | Action | Dynamic QR codes; the printed QR code never changes (Essential, Pro and Max plans) |
+| Search QR Codes | Search | By name, destination or state (Essential, Pro and Max plans) |
+| Get QR Code Stats | Action | Scans over a period: total, unique visitors, per day (Essential, Pro and Max plans) |
+| Watch New GS1 Products | Trigger | A product is added to your QRavate catalogue (Essential, Pro and Max plans) |
+| Watch New Wine E-labels | Trigger | A wine e-label is created (Essential, Pro and Max plans) |
+| Watch Published Wine E-labels | Trigger | An e-label is published, and again for each new version (Essential, Pro and Max plans) |
 | Create or Update a GS1 Product | Action | Adds a product by its GTIN (EAN) and creates its [GS1 Digital Link](https://www.qravate.com/en/gs1-digital-link) QR code, within your plan |
 | Set a GS1 Product Link | Action | Adds, replaces or removes one link of a product: [digital product passport](https://www.qravate.com/en/digital-product-passport) (`gs1:dpp`), instructions, recall… |
 | Get a GS1 Product | Action | A product by its GTIN, with its QR code as PNG and SVG |
@@ -30,7 +30,7 @@ Built on the [QRavate integrations API](https://www.qravate.com/en/docs).
 
 ## Connecting your account
 
-Add a QRavate connection in Make and approve the access in QRavate: you choose the workspace, and Make gets your QR codes (with a plan that includes the API) and the Products space (catalogue, GS1 links, e-labels, from the **Free** plan), never your settings, billing or team. Your plan's limits apply ([pricing](https://www.qravate.com/en/pricing)). Deleting the connection in Make also removes the access in QRavate.
+Add a QRavate connection in Make and approve the access in QRavate: you choose the workspace, and Make gets your QR codes (from the Essential plan) and the Products space (catalogue, GS1 links, e-labels, from the **Free** plan), never your settings, billing or team. Your plan's limits apply, including automated creations and updates per month: 200 on Free, 2,000 on Essential, 20,000 on Pro, unlimited on Max ([pricing](https://www.qravate.com/en/pricing)). Deleting the connection in Make also removes the access in QRavate.
 
 ## OAuth client
 

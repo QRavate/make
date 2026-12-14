@@ -25,7 +25,8 @@ for (const file of files) {
 	const integrations = call.url.startsWith('/integrations/v1/');
 	const path = call.url
 		.replace(/^\/(integrations\/)?v1/, '')
-		.replace(/\{\{(?:encodeURL\()?(?:parameters\.(\w+)|webhook\.externalHookId)\)?\}\}/g, (_, name) => `{${name ?? 'id'}}`);
+		.replace(/\{\{(?:encodeURL\()?(?:parameters\.(\w+)|webhook\.externalHookId)\)?\}\}/g, (_, name) => `{${name ?? 'id'}}`)
+		.replace(/^\/triggers\/[\w-]+$/, '/triggers/{name}');
 	const item = spec.paths[path];
 	assert.ok(item?.[method], `${file}: ${method.toUpperCase()} ${path} is no longer documented`);
 	if (integrations) {
