@@ -32,21 +32,6 @@ Built on the [QRavate integrations API](https://www.qravate.com/en/docs).
 
 Add a QRavate connection in Make and approve the access in QRavate: you choose the workspace, and Make gets your QR codes (from the Essential plan) and the Products space (catalogue, GS1 links, e-labels, from the **Free** plan), never your settings, billing or team. Your plan's limits apply, including automated creations and updates per month: 200 on Free, 2,000 on Essential, 20,000 on Pro, unlimited on Max ([pricing](https://www.qravate.com/en/pricing)). Deleting the connection in Make also removes the access in QRavate.
 
-## OAuth client
-
-The app uses a confidential OAuth client registered once on QRavate, with Make's redirect URI:
-
-```bash
-curl -s https://www.qravate.com/oauth/register -H 'Content-Type: application/json' -d '{
-  "client_name": "Make",
-  "redirect_uris": ["https://www.integromat.com/oauth/cb/app", "https://www.make.com/oauth/cb/app"],
-  "token_endpoint_auth_method": "client_secret_post",
-  "grant_types": ["authorization_code", "refresh_token"]
-}'
-```
-
-Put the returned `client_id` and `client_secret` in the app's **Common data** in the Make editor (template: `app/common.example.json`). They are never committed.
-
 ## How this repository is organised
 
 Make apps are edited in the Make app editor (or synced with the [Make Apps Editor](https://marketplace.visualstudio.com/items?itemName=Integromat.apps-sdk) extension for VS Code). This repository is the reference copy of every block, one file per editor tab:
